@@ -149,6 +149,13 @@ const KIT: &[(&str, &[u8])] = &[
     ),
 ];
 const NODE_FLAG: &str = "--no-global-search-paths";
+pub(in crate::core) const RULES_ENV: &str = "BRT_PROGRESSION_RULES";
+
+// 同一安装的大厅与档案服务共用规则文件，按本次托管应用的摘要隔离。
+pub(in crate::core) fn progression_rules_path(lease: &Path) -> PathBuf {
+    lease.with_extension("rules.json")
+}
+
 const REPARSE_POINT: u32 = 0x400;
 static KIT_ID: LazyLock<String> = LazyLock::new(|| {
     let mut digest = Sha256::new();
@@ -195,6 +202,7 @@ impl ManagedProfile {
         }
         if let Some(app) = self.app_dir.file_name().and_then(|v| v.to_str()).filter(|id| valid_id(id)) {
             let lease = host_dir.join("profile-runtime").join(format!("pve-ready-{app}.json"));
+            cmd.env(RULES_ENV, progression_rules_path(&lease));
             if let Ok(key) = room_attestation::session_key(&lease) {
                 cmd.env(room_attestation::ENV, room_attestation::hex(&key));
             }
