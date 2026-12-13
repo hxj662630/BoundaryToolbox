@@ -25,6 +25,9 @@ const KIT: &[(&str, &[u8])] = &[
     ("party-link.cjs", include_bytes!("../../integrations/profile-runtime/party-link.cjs")),
     ("career.cjs", include_bytes!("../../integrations/profile-runtime/career.cjs")),
     ("career.patch", include_bytes!("../../integrations/profile-runtime/career.patch")),
+    ("profile-progress.cjs", include_bytes!("../../integrations/profile-runtime/profile-progress.cjs")),
+    ("profile-progress.patch", include_bytes!("../../integrations/profile-runtime/profile-progress.patch")),
+    ("progression-rules.cjs", include_bytes!("../../integrations/profile-runtime/progression-rules.cjs")),
     ("legacy-client.cjs", include_bytes!("../../integrations/loadout/legacy-client.cjs")),
     ("legacy-client.patch", include_bytes!("../../integrations/loadout/legacy-client.patch")),
     (
@@ -371,6 +374,8 @@ fn menu_sha(app: &Path) -> Result<String> {
         "party-runtime.cjs",
         "party-link.cjs",
         "career.cjs",
+        "profile-progress.cjs",
+        "progression-rules.cjs",
         "game/proto/Response/eventtracking.proto",
         "game/proto/Response/GetDataStatisticsInfoResponse.proto",
         "native-menu.cjs",
